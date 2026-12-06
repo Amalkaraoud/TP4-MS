@@ -1,3 +1,19 @@
+# TP4 · Service discovery and gateway
+
+Graduate Spring Cloud lab covering Eureka discovery, gateway routing, OpenFeign and load balancing.
+
+## Portfolio overview
+
+**Problem.** Route requests to calculation and history services without hard-coding service instances.
+
+**Implementation.** Eureka registers services, Spring Cloud Gateway routes requests and OpenFeign calls services by name.
+
+**Evidence and scope.** The report documents local routing and discovery checks and qualifies what its captures establish about load balancing.
+
+**Coursework by Amal Karaoud** · [Full course series](https://github.com/Amalkaraoud/Architecture-Microservices)
+
+---
+
 # TP4 — Architecture microservices avec Spring Cloud : la « Calculatrice »
 
 **Eureka · Spring Cloud Gateway · OpenFeign · Spring Cloud LoadBalancer · Swagger UI (springdoc-openapi) · Lombok**
