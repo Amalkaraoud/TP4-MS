@@ -1,5 +1,7 @@
 server:
   port: 8888
+  # Ecoute locale uniquement
+  address: 127.0.0.1
 
 spring:
   application:
@@ -8,6 +10,8 @@ spring:
     gateway:
       server:
         webflux:
+          # En-tetes X-Forwarded-* ajoutes pour les clients locaux (Location correcte)
+          trusted-proxies: '127\.0\.0\.1|0:0:0:0:0:0:0:1'
           discovery:
             locator:
               # Une route par service présent dans l'annuaire de manière dynamique
@@ -23,6 +27,7 @@ eureka:
   instance:
     instance-id: ${spring.application.name}:${server.port}
     prefer-ip-address: true
+    ip-address: 127.0.0.1
     lease-renewal-interval-in-seconds: 5
     lease-expiration-duration-in-seconds: 10
 
