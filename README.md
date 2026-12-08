@@ -2,6 +2,25 @@
 
 Graduate Spring Cloud lab covering Eureka discovery, gateway routing, OpenFeign and load balancing.
 
+## Dépôt et architecture
+
+Dépôt GitHub de ce TP : [Amalkaraoud/TP4-MS](https://github.com/Amalkaraoud/TP4-MS) · Série complète : [dossier TP4-MS](https://github.com/Amalkaraoud/Architecture-Microservices/tree/main/TP4-MS)
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'background':'#ffffff','primaryColor':'#ffffff','primaryTextColor':'#000000','primaryBorderColor':'#000000','lineColor':'#000000','textColor':'#000000','clusterBkg':'#ffffff','clusterBorder':'#000000','edgeLabelBackground':'#ffffff','titleColor':'#000000'}}}%%
+flowchart TB
+    C["Client"] --> G["gateway-service :8888"]
+    G --> S
+    subgraph S["Services métier"]
+        direction LR
+        H["historique-service<br>:8082"] -->|"HTTP (OpenFeign)"| K["calcul-service<br>:8081 et :8083"]
+    end
+    S -.->|"inscription"| E["eureka-service :8761<br>(annuaire)"]
+    G -.->|"recherche"| E
+```
+
+Les services se retrouvent par leur nom grâce à l'annuaire ; la passerelle est le point d'entrée.
+
 ## Portfolio overview
 
 **Problem.** Route requests to calculation and history services without hard-coding service instances.
